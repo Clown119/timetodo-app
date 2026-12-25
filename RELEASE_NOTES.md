@@ -25,7 +25,7 @@
 ### 3. 验证摘要
 - `flutter analyze`：No issues found；`flutter test --timeout 60s`：**845 / 845 passed**（V3.8.0 821 + 新增 24；goldens 26/26 原样通过，无视觉改动）。
 - `emulator-5554`：最终纯净首装 3.9.0（空数据、7 索引、startup 正常、smoke PASS 16 / FAIL 0 / WARN 0 / SKIP 1）。
-- 模拟器内公网下载 SHA 端到端：V3.8.0 轮已定位为 emulator 到 GitHub asset 连接被重置（两次 `Connection reset by peer`，host 下载 SHA 一致）；V3.9.0 未重复尝试（新失败态/重试由 widget 测试覆盖）。
+- SHA 端到端：V3.8.0 轮已定位为 emulator 到 GitHub asset 连接被重置；V3.9.0 最终以「公网清单 + 本机反向隧道资产镜像（同一发布 APK 字节，验证构建已还原）」完成 **SHA-256 校验通过 → 系统安装器 → 实际升级为 3.9.0**；纯公网直连下载仍受 GitHub asset 带宽/网络重置影响。详见验证报告 4.2。
 - 真机：仍仅 `emulator-5554`，无物理真机。
 - CI：V3.8.0 的诊断 golden runner 容差修复（4d09b30）后 CI 全绿；本版新增测试随 main 推送，CI 结果见验证报告/最终说明。
 
