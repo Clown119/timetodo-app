@@ -1,53 +1,56 @@
-# TimeTodo V3.2.0 发布说明
+# TimeTodo V3.3.0 发布说明
 
-- 版本：`3.2.0+92`（versionName `3.2.0` / versionCode `92`）
+- 版本：`3.3.0+93`（versionName `3.3.0` / versionCode `93`）
 - 发布日期：2026-12-25
 - 包名：`io.github.clown119.timetodo`
-- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.2.0`）
-- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.2.0`
+- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.3.0`）
+- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.3.0`
 
-## 本版主题：稳定性、发布安全、更新链路与体验收口
+## 本版主题：跨页体验打磨、重建范围收窄与更新弹性
 
-### 1. AppClock 统一时间源
-- 新增 `lib/core/time/app_clock.dart`（`AppClock` / `AppClock.fixed` / `appClockProvider`），列表、详情、时间栏、统计、搜索、导航计数、仓库/命令/备份的 `now` 全部经统一时钟注入；秒/分钟 tick 只触发重建，不再携带旧时刻。
-- 新增时间测试：AppClock 15 项（固定时钟、UTC/本地、跨零点/跨年、DST 绝对时长、provider 注入验证等）、列表重置首帧 1800→1799、详情页跨零点与旧 tick 不串时、时间栏明细用同一 clock、统计锚点固定；测试总数 263 → **424**。
+### 1. 首页 / 任务详情
+- 首页空态更干净：空列表/筛选空态/仅 Hero 时隐藏筛选栏；TimeHeader 空态隐藏“已完成 0/0”与进度条，保留“今日可用剩余 / 时间窗 / 点击看明细”。
+- 进行中 Hero 与下一项 Hero 增加分组颜色徽章；进行中 Hero 显示“今日已预留 HH:MM:SS”；“下一项：xxx”改为可点击并带 chevron，直接进入该任务详情。
+- 详情页主操作固定到底部 ActionBar（SafeArea + 上边线）：开始 / 完成 / 暂停继续 / 重新打开 / 恢复均随时可达；重置降级到顶部溢出菜单（保留确认），降低误触。
+- 详情信息区压缩：计划信息合并为“06:24–06:54 · 30 分钟”（今天/明天/跨天自动前缀），移除与顶部徽章重复的分组行；保留实际开始 / 完成 / 用时；附件区提示“附件文件不随 JSON 备份，仅保存在本机”。
 
-### 2. Release fail-safe
-- `SEED_DEMO` 默认值改为 `!kReleaseMode`：release 即使漏传 `--dart-define=SEED_DEMO=false` 也不播种示例数据（本版构建未传该 define，首启日志确认 `demo seed disabled for clean release`，数据库四表全 0）。
-- 无 `android/key.properties` 时 release 构建不再回退 debug 签名，而是 Gradle 直接失败；已实测移除 key 时 `assembleRelease` 13s 失败并给出中文提示，恢复 key 后正常签名构建。
+### 2. 统计 / 回顾 / 当天任务
+- 跨天生命周期：新增 `dayRolloverProvider`，监听分钟 tick + App 回前台；统计页/当天任务页跨天自动跟随（查看历史日期时不跳锚点），逾期/今天高亮刷新。
+- 周期选择：顺序与文案改为 **本周 / 近7天 / 本月 / 近30天 / 本年 / 自定义**，2×3 等宽两行（320/360 + 1.3x 不溢出、不孤立换行）。
+- 周期概览：主文案“已完成 x / y 项”，辅助完成率/总用时/平均用时；时长改自然格式（10 分钟、1 小时 5 分钟、45 秒）；三指标响应式 Wrap。
+- 当天任务页：标题“当日概览”；行副标题不再重复整页日期，如“06:24–06:54 · 30 分钟 · 待开始”；AppBar 增加前一天/后一天箭头（今天上限）、今天徽章；日历格 1.3x 自适应行高。
 
-### 3. 更新链路加固
-- 静态清单优先：`https://raw.githubusercontent.com/Clown119/timetodo-app/main/update.json`（ETag/If-None-Match，304 复用内存缓存）；清单失败/无合规资产/无 SHA 时回退既有 GitHub Releases 列表/最新 API。
-- 资产名约束：只接受 `TimeTodo-v<version>-release.apk`（大小写不敏感）；拒绝 debug/other/旧版本 APK；legacy API 仅回退精确 `app-release.apk`。
-- SHA-256：清单含 64 位 sha256，下载后流式校验，不一致删除坏文件并抛出可重试错误；API 回退可读 release 的 `SHA256SUMS.txt` / digest。
-- 更新说明用 `MarkdownBody` 全文渲染（标题/列表/加粗，320 高度内滚动，可选中）；新增“上次检查 MM-dd HH:mm”；保留红点、刷新无红点、下载进度、安装权限与错误重试。
-- 相关测试 113 项通过（服务 51 + manifest 19 + checksum 22 + provider 6 + screen 10 + red dot 5）。
+### 3. 设置 / 管理 / 分组 / 备份
+- 设置页增加五个分区标题（时间窗口 / 计时规则 / 通知 / 重复任务 / 更新与关于）；开始/结束时间合并为一张“每日时间窗口”卡片，保留原 picker、key 与跨字段校验。
+- 管理页每张入口卡加 leading 图标与动态摘要（分组/重复规则/模板/最近备份/设置），并支持下拉刷新；返回模板/备份页自动刷新摘要；保留更新红点与语义。
+- 分组管理卡片化：分组自定色左侧色条、名称、任务数、已归档 chip、显式拖拽把手、更多菜单；保留 ReorderableListView 拖拽排序/归档/编辑/删除；空态含“新建分组”CTA；360dp/1.3x 不溢出。
+- 备份页：顶部数据概况卡（任务/分组/附件/重复规则数量、最近备份），明显提示 **“JSON 备份不包含附件文件（仅任务/分组/规则/会话/设置）”**；全宽操作按钮与卡片化备份列表；保留创建/复制/粘贴恢复/删除。
 
-### 4. 无障碍语义 + 深色/大字体金图
-- 底部导航每项增加 `Semantics(button, selected, label)`（含未完成数与“管理，有新版本”）；`UpdateRedDot` 默认语义标签“有新版本”，设置/管理/更新/导航可读。
-- 修复两处真实 UI 缺陷：底部导航 2px 溢出（1.0x 即存在，改 ConstrainedBox 随字体增长）；悬浮面板双重拖拽把手（`showDragHandle:false`，只保留 FloatingSheetShell 自己把手）。
-- 新增 11 张 golden：版本信息（浅/深/深色 1.3x）、运行中删除确认（深色）、回顾日期弹层（1.3x）、设置页（深色 1.3x）、首页空态/任务列表（浅/深、深色 1.3x 360dp）。Windows 上生成并比对；非 Windows 跳过。
+### 4. 重复规则 / 表单 / 快速添加
+- 重复规则表单新增“接下来生成”预览：未来 3 次日期+时间与摘要（频率/时间/结束条件/共 N 次）；开始/结束/星期/暂停实时更新；纯函数 `computeUpcomingOccurrences` / `countRuleOccurrences` 可测。
+- 重复规则列表卡片化：模式摘要、下次生成（AppClock）、暂停/启用状态、编辑/暂停恢复/删除；默认日期与 now 全部经 AppClock。
+- 任务表单：固定底部保存栏；未保存修改返回确认（PopScope + 统一悬浮确认面板）；计划日期/今天明天/日期选择器使用 AppClock。
+- 快速添加：解析摘要可点击进入完整表单并带入草稿；标题清理时展示识别标题；模板/解析/直接添加原行为保留。
 
-### 5. 首页信息密度、空状态与徽章层级
-- 空状态收敛为单一主文案“今天还没有任务” + 唯一“新建任务”按钮；空列表隐藏 FAB；筛选空态保留“查看全部”；仅 Hero 时给“暂无其他待办任务”轻提示并修复筛选空态误判。
-- TaskCard 压缩：空副标题行不再渲染、padding/margin 收紧；分组内改用 dense 分组徽章（仍由分组自己的颜色派生、同一 TintedBadge 体系），状态徽章保持标准大小并与分组徽章同一行；完整分组徽章仍用于未分组/搜索/详情。360dp 实测卡片高度：待办 86→62dp、带内容 86→74dp、有开始时间 102→90dp、运行中 122→93dp、已暂停 142→113dp、逾期 112→103dp（−8%～−28%）；1.5x 无溢出。
+### 5. 性能：秒级重建范围收窄
+- TaskCard 不再整卡每秒重建：仅 running 且有时长的任务订阅 tick；动态区只剩状态徽章 +（进度条/倒计时）两个局部 ValueListenableBuilder；标题/勾选框/分组徽章/副标题/暂停按钮静态；paused 卡不订阅 tick（倒计时冻结 pausedAt）。
+- TimeHeader 静态部分不读 tick/clock：仅倒计时文本与进度条两个局部 VLB 每秒更新；时间窗/已完成计数/点击明细不再重建。
+- HomeShell 不再 watch 全量任务/分组/设置/时钟/更新；底部导航拆成 ConsumerWidget，`navIndicatorsProvider.select` 只订阅计数与是否有更新；PageView 三页不随任务变更重建。
 
-### 6. 结构性改进
-- Repository 拆分：`TaskQueryRepository`、`TaskCommandRepository`、`TaskGroupRepository`、`TaskSettingsRepository`、`TaskRepeatRepository`、`TaskReminderRepository` 6 个窄契约，`TaskRepository` 保留组合接口；新增窄接口 provider 别名。
-- 新增 `ReminderGateway` / `NotificationReminderGateway`，仓库经 gateway 调度/取消提醒（默认构造兼容；可注入 fake）；新增 14 项 gateway/契约测试，仓库不再直接调用 `NotificationService`。
-- 类型化设置：新增 `SettingKeys` / `SettingDefaults` / `SettingRanges` / `SettingCodec` 与 `TypedSettingsRepository`；设置页、备份、重复规则 horizon/cursor、模板 store 的魔法字符串收口（key 值不变，兼容旧数据）；新增 23 项设置测试。
+### 6. 更新链路弹性与更新页
+- ETag / 清单持久缓存（重启后仍可 If-None-Match → 304 复用）；manifest 失败时 6 小时内缓存直接兜底、过期先 API 后缓存兜底；超时缩短：manifest 6s、API 10s。
+- 自动检查仅前台 resumed 时每 5 分钟运行，后台停表；回前台按 5 分钟节流补查；保留 update 红点与错误/旧值语义。
+- 更新页：说明默认 240 高折叠预览（底部渐隐 + 展开全部/收起），移除内部嵌套滚动，展开后由外层滚动；下载显示百分比 + 已下载/总大小 + 取消下载（取消不安装、清理半成品、可重下）；缓存兜底显示“离线缓存 · 上次成功检查”。
 
-## 验证摘要
-
-- `flutter analyze`：**No issues found!**；`flutter test --timeout 60s`：**424 / 424 passed**。
-- `emulator-5554` 全新安装、首启空数据；`scripts/android-smoke.ps1` PASS 16 / FAIL 0 / WARN 0 / SKIP 1。
-- 更新源实测：详见验证报告（静态清单命中、Markdown 展示、API 回退、最终最新状态；模拟器公网下载约 12% 处中止，SHA-256 由 22 项 checksum 测试覆盖）。
-- 真机：当前环境仍仅 `emulator-5554`，无物理真机；真机回归步骤与限制见验证报告。
+### 7. 验证摘要
+- `flutter analyze`：No issues found；`flutter test --timeout 60s`：**551 / 551 passed**（V3.2.0 424 + 新增 127，含 11 张 golden；7 张 golden 因界面更新重生成）。
+- `emulator-5554` 验证：全新 3.3.0 首装空数据、smoke 16 PASS / 0 FAIL / 0 WARN / 1 SKIP；首页/详情/统计/设置/分组/备份界面抽查；更新源与取消下载；深色/1.3x 检查。详见 V3.3.0 验证报告。
+- 真机：环境仍仅 `emulator-5554`，无物理真机；真机回归未完成（同前）。
 
 ## 产物与签名
 
-- `TimeTodo-v3.2.0-release.apk`：68,599,610 bytes（65.4 MB），SHA-256 `527F3DA056AFFCF5EA99D43AC60E05999596CEE7D1E658F33DB0E654C968196B`。
-- `TimeTodo-v3.2.0-release.aab`：64,279,136 bytes（61.3 MB），SHA-256 `5528F62421C7AF4EE761C9B5A92E96786A6F0D0C3AE39C9C528E002A2A2510D1`。
+- `TimeTodo-v3.3.0-release.apk`：69,075,666 bytes（65.9 MB），SHA-256 `C07C7D09346AE26DE7450708F39961520D2AEC82D1647E1B78DD2600CF2E763F`。
+- `TimeTodo-v3.3.0-release.aab`：64,651,733 bytes（61.7 MB），SHA-256 `5BE8CAE99B657479E9B8E578AF6DE1794547545A4BC7029C833BAFFB30825B18`。
 - 正式 release 证书 SHA-256 `EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D`；APK v2 校验通过、AAB jarsigner 校验通过。
-- 纯净 release：本版未传 `SEED_DEMO`（默认 release 关闭），首装空数据；APK/AAB 不含数据库、备份、shared_prefs、keystore 或用户信息。
-- 历史版本：V3.1.0 / V3.1.1 / V3.1.2 源码 tag 与 release 资产均保留。
+- 纯净 release：未传 `SEED_DEMO`（release 默认关闭）；首装空数据；不含数据库、备份、shared_prefs、keystore 或用户信息。
+- 历史版本：V3.1.0 / V3.1.1 / V3.1.2 / V3.2.0 的源码 tag 与 release 资产均保留。
