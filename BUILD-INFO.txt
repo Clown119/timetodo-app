@@ -1,21 +1,21 @@
-TimeTodo V3.7.0 release build info
+TimeTodo V3.8.0 release build info
 ==================================
 Date: 2026-12-25 (Asia/Shanghai)
-Version: 3.7.0+97 (versionName 3.7.0 / versionCode 97)
+Version: 3.8.0+98 (versionName 3.8.0 / versionCode 98)
 Package: io.github.clown119.timetodo
 
 Update manifest: https://raw.githubusercontent.com/Clown119/timetodo-app/main/update.json
 Fallback: https://api.github.com/repos/Clown119/timetodo-app/releases?per_page=100
 
 Outputs:
-  TimeTodo-v3.7.0-release.apk   69896158 bytes   SHA-256 BC2A5A48B47022D2D41FE268F928CE88BAD68897F8FF8145CDA4E53E1A36C752
-  TimeTodo-v3.7.0-release.aab   65451680 bytes   SHA-256 FFC92A76270ABCF37201C940987C28EB81D9AFB11A428710EDDC4F7622AA59EB
-  timetodo-v3.7.0-baseline.zip   1760074 bytes   SHA-256 0419419EB7664EC8747A989617FE85499C79285618FC661E8B0F7B054FB23C96
+  TimeTodo-v3.8.0-release.apk   70502366 bytes   SHA-256 C1ACAD22DB4A2DB4C4AA0FCC00AE0407C7DFD5D62BA8677CB468A297C1BCAB7B
+  TimeTodo-v3.8.0-release.aab   65934911 bytes   SHA-256 71E251750177B071867432CC818E0B7863CB96DE2C2B6FFBEA810981D30B29E8
+  timetodo-v3.8.0-baseline.zip   2444990 bytes   SHA-256 97AA21410558DCA84DADC1FF95374F6384D9ADDB275AC836E46E35D59671078D
 
 Signer cert SHA-256: EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D
 APK Signature Scheme v2 verified; AAB jarsigner -verify exit 0.
 
 Build: flutter build apk --release; flutter build appbundle --release (no SEED_DEMO define; release default off)
-Verification: flutter analyze clean; flutter test 790/790; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; clean install 0 rows, 7 indexes.
-Git: source (private) https://github.com/Clown119/timetodo-code tag v3.7.0; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.7.0
+Verification: flutter analyze clean; flutter test 821/821; goldens 26/26; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; clean install 0 rows, 7 indexes.
+Git: source (private) https://github.com/Clown119/timetodo-code tag v3.8.0; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.8.0
 
