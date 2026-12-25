@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "tag_name": "v3.10.1",
-  "version": "3.10.1",
-  "name": "TimeTodo V3.10.1",
-  "published_at": "2026-12-25T16:44:12Z",
-  "html_url": "https://github.com/Clown119/timetodo-app/releases/tag/v3.10.1",
-  "body": "# TimeTodo V3.10.1 发布说明\n\n- 版本：`3.10.1+101`（versionName `3.10.1` / versionCode `101`）\n- 发布日期：2026-12-26\n- 包名：`io.github.clown119.timetodo`\n- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.10.1`）\n- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.10.1`\n\n## 本版主题：设计常量最后残项收尾（视觉/行为零变化补丁）\n\n### 1. 行高 / 字号 / 小尺寸 / 数据 alpha token 化\n- 新增 AppTypography：heightRowTight 1.25、heightSnug 1.3、heightLoose 1.4（1.35 复用既有 heightBody）；fontSizeBadgeFallback 11、fontSizeSmall 12、fontSizeBodyMedium 14。\n- 新增 AppSizes.retryCompactMinHeight 32；AppOpacity.conflictCardBackgroundLight 0.08 / Dark 0.14、conflictCardBorderLight 0.45 / Dark 0.55。\n- 替换点：settings（1.3/12）、diagnostics（4×1.35 + 1.3）、manage（1.25）、group_management（1.3/1.4）、repeat_rule_list（1.35）、task_form_conflict_card（1.4 + 4 个 alpha + fallback 14）、task_notes_screen（Size(0,32)）、app_badge（fallback 11）；repeat_rule_form 无残项未改。\n- 值逐项一致：golden 26/26 原样通过（未重生成）；app_tokens_test 新增 4 项（共 44 项）。\n\n### 2. 验证摘要\n- `flutter analyze`：No issues found；`flutter test --timeout 60s`：**865 / 865 passed**（V3.10.0 861 + 新增 4）。\n- 受影响 13 个页面/组件定向测试 119 项通过；golden 26/26 通过（Windows 本地；Linux 基线在 CI）。\n- `emulator-5554`：最终纯净首装 3.10.1 空数据、7 索引、startup 正常；smoke PASS 16 / FAIL 0 / WARN 0 / SKIP 1。\n- V3.10.0 轮已补 Android 17 / API 37 AVD 验证（首页/回顾/管理正常、无 FATAL/overflow、smoke PASS 15 / FAIL 0 / SKIP 2）。\n- 真机：仍无物理真机；现有 Android 13 + Android 17 两台模拟器。\n\n## 产物与签名\n\n- `TimeTodo-v3.10.1-release.apk`：70,535,134 bytes（67.3 MB），SHA-256 `B67755496622F99F8B522CC465C70758DE7870ACF22220130FB697ABC9F0ABCB`。\n- `TimeTodo-v3.10.1-release.aab`：65,974,345 bytes（62.9 MB），SHA-256 `EFCD41AA739FA3FFB12B289D6B11BF8B2A9226E5AD52CA7D9B2623AF8307EB96`。\n- 正式 release 证书 SHA-256 `EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D`；APK v2 校验通过、AAB jarsigner 校验通过。\n- 纯净 release：未传 `SEED_DEMO`；首装空数据；历史 v3.1.0–v3.10.0 保留。\n",
+  "tag_name": "v3.10.2",
+  "version": "3.10.2",
+  "name": "TimeTodo V3.10.2",
+  "published_at": "2026-12-25T17:03:28Z",
+  "html_url": "https://github.com/Clown119/timetodo-app/releases/tag/v3.10.2",
+  "body": "# TimeTodo V3.10.2 发布说明\n\n- 版本：`3.10.2+102`（versionName `3.10.2` / versionCode `102`）\n- 发布日期：2026-12-26\n- 包名：`io.github.clown119.timetodo`\n- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.10.2`）\n- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.10.2`\n\n## 本版主题：设计常量范围外残项收尾（视觉/逻辑零变化补丁）\n\n- 新增 token：AppTypography heightFlush 1.0、heightRailLabel 1.2、fontSizeNavLabel 11、fontSizeRailLabel 12、fontSizeTimeHeaderCountdown 16、fontSizeOverviewMetric 18、fontSizeDetailTimer 36；AppSizes.detailActionMinHeight 46；AppRadius.s18/overviewCard；AppOpacity.overviewCardFill 0.28 / overviewCardBorder 0.16 / detailTimerBorder 0.4 / filterMoreSelected 0.7。\n- 替换：home_shell 行高 1.0/1.2 与字号 11/12；repeat_editor 1.35/圆角/字重；app_theme 1.35/字重；stats_overview_card alpha 0.28/0.16、radius 18、字号 18；time_header 倒计时 16、圆角/图标；task_detail_widgets 字号 36/alpha 0.4/圆角/Size(0,46)；task_list_filter_gestures alpha 0.7；task_detail_screen 仅追加 1 行 import（part 限制）。\n- 逐值一致；golden 26/26 原样通过；app_tokens_test 新增 5 项（共 49 项）。\n\n### 验证摘要\n- `flutter analyze`：No issues found；`flutter test --timeout 60s`：**870 / 870 passed**（865 + 新增 5）；定向回归 278 项通过。\n- `emulator-5554`：最终纯净首装 3.10.2 空数据、7 索引、startup 正常；smoke PASS 16 / FAIL 0 / WARN 0 / SKIP 1。\n- 真机：仍无物理真机；Android 13 + Android 17 双模拟器已验证。\n\n## 产物与签名\n\n- `TimeTodo-v3.10.2-release.apk`：70,535,134 bytes（67.3 MB），SHA-256 `FFA99116C0E66B03C9FD8E9959FD5CB76A5C987674B252C2BAD39AFB30138544`。\n- `TimeTodo-v3.10.2-release.aab`：65,974,268 bytes（62.9 MB），SHA-256 `60AE8EBAB12185D34F0AAB11E079353D0E12B0A3DC742B0AC22D209D6A553CD4`。\n- 证书 SHA-256 `EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D`；APK v2 / AAB jarsigner 通过。\n- 纯净 release：未传 SEED_DEMO；首装空数据；历史 v3.1.0–v3.10.1 保留。\n",
   "assets": [
     {
-      "name": "TimeTodo-v3.10.1-release.apk",
-      "browser_download_url": "https://github.com/Clown119/timetodo-app/releases/download/v3.10.1/TimeTodo-v3.10.1-release.apk",
+      "name": "TimeTodo-v3.10.2-release.apk",
+      "browser_download_url": "https://github.com/Clown119/timetodo-app/releases/download/v3.10.2/TimeTodo-v3.10.2-release.apk",
       "size": 70535134,
-      "sha256": "b67755496622f99f8b522cc465c70758de7870acf22220130fb697abc9f0abcb"
+      "sha256": "ffa99116c0e66b03c9fd8e9959fd5cb76a5c987674b252c2bad39afb30138544"
     }
   ]
 }
