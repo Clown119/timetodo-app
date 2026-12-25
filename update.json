@@ -9,7 +9,7 @@
   "assets": [
     {
       "name": "TimeTodo-v3.6.0-release.apk",
-      "browser_download_url": "http://10.0.2.2:8765/TimeTodo-v3.6.0-release.apk",
+      "browser_download_url": "https://github.com/Clown119/timetodo-app/releases/download/v3.6.0/TimeTodo-v3.6.0-release.apk",
       "size": 69683018,
       "sha256": "dcd61a3db897e1e54db206985d3f3706a949d444690066f9464d4ded1ef8eb73"
     }
