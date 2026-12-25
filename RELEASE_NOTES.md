@@ -1,54 +1,45 @@
-# TimeTodo V3.4.0 发布说明
+# TimeTodo V3.5.0 发布说明
 
-- 版本：`3.4.0+94`（versionName `3.4.0` / versionCode `94`）
+- 版本：`3.5.0+95`（versionName `3.5.0` / versionCode `95`）
 - 发布日期：2026-12-25
 - 包名：`io.github.clown119.timetodo`
-- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.4.0`）
-- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.4.0`
+- 源码归档：`https://github.com/Clown119/timetodo-code`（private，tag `v3.5.0`）
+- 发布页：`https://github.com/Clown119/timetodo-app/releases/tag/v3.5.0`
 
-## 本版主题：完成剩余体验项——筛选、搜索/记录、附件备份与平板布局
+## 本版主题：顶部时间区收起/运行 Hero 吸顶、设计 Token、索引与 CI
 
-### 1. 首页筛选栏「主 3 + 更多筛选」
-- 常驻主筛选：`全部 / 待办 / 已完成`（带计数）；`已超时 / 已取消 / 已跳过` 收进 `更多筛选 N`（N=三项计数之和）。
-- 点击更多筛选打开悬浮圆角面板：标题/说明/关闭按钮 + 三个选项（图标、名称、N 项、当前选中高亮），点选立即应用并关闭。
-- 当前筛选属于“更多”时，主栏会显示选中的额外筛选项（如 `已超时 1`），同时“更多筛选”保持选中态；保留左右滑动循环全部 6 个筛选与空态“查看全部”。
+### 1. 首页顶部时间区收起 + 运行 Hero 精简吸顶
+- 向下滚动任务列表 ≥120px：TodayHeader + TimeHeader + 完整 Hero + 下一项提示收起为紧凑吸顶栏（AppBar 下方、筛选栏上方）；滚回 ≤24px 或点吸顶栏恢复完整头部，并保留当前滚动位置。
+- 紧凑栏第一行：日期 + 今日剩余（与 TimeHeader 同一 `remaining_calculator`/时间窗口径，秒级局部 VLB）；第二行：进行中/已暂停任务标题+倒计时；无 active 时显示下一项；空态不出现。
+- 防抖动：用 GlobalKey 实测展开头部高度，仅 `maxScrollExtent − 展开头部高度 > 24` 才允许收起；短列表/1.5x 高头部保持展开避免「收起→钳回顶部→立刻展开」。只在跨阈值时 setState。
+- 收起态筛选栏保持可见可点，切换筛选自动恢复完整头部；空态/仅 Hero/数据清空复位；无障碍单按钮语义含今日概览/进行中/倒计时/点按展开。
+- 实测 390x844：展开头部 274→紧凑栏 48，列表区 468→694（+226）；360x800@1.5x：434→62，列表区 264→636；顶部 offset=0 与既有 5 张 home golden 像素一致（未重生成）。
 
-### 2. 无障碍语义补齐
-- TaskCard：整卡 button + 打开提示；勾选 label 含标题（已完成/已取消/已跳过独立语义）；开始/暂停/继续按钮 Semantics 含任务标题，替代裸 tooltip。
-- Hero 暂停/继续/完成、下一项提示、下一项 Hero 增加 button/打开提示；GroupHeader 单节点 `button + expanded + label + hint`；筛选 chip 语义含选中/计数，读屏不重复播报。
+### 2. 设计 Token 收口
+- 新增 `AppTokens extends ThemeExtension<AppTokens>`：23 个语义色（brand/danger/updateRed/success/warning/info/paused/neutral/surface/heatmap 等）+ brightness；`AppTheme.light()/dark()` 注册；`context.tokens` 语法糖 + 未注册回退。
+- 同文件集中 `AppSpacing`（4–48）、`AppRadius`（2–28 + badge/field/button/card/dialog/sheet 等别名）、`AppMotion`（120/200/280ms + 曲线）、`AppOpacity`、`AppElevation`。
+- 迁移 100 处 token 引用：app_theme、app_badge、red_dot、app_bottom_sheet、urgency_colors、stats 热力图/日历颜色（浅/深逐值保持）、home_shell 颜色/等值动效；未改任何视觉值/尺寸值，全部 golden 通过。
+- 新增 25 项 `app_tokens_test`：旧 hex 逐值对齐、深浅主题、ThemeExtension 读取/lerp/copyWith、对比度（danger AA、updateRed 非文字≥3、TintedBadge 前景≥4.8）、共享组件绑定。
+- 剩余：全 lib 仅 1 处 `Color(0x…)` 字面量（version_info 光晕）与少量 `Colors.*`（表单/删除图标/task_card/白黑锚点）；字体字号/几何等未纳入，后续可继续。
 
-### 3. 搜索页改版
-- 结果数量条（找到 N 条）+ 关键词高亮（标题/上下文）；状态筛选：全部 / 待办 / 已完成 / 其他（含各自计数，与关键词组合）。
-- 按日期分组：今日 / 未来 / 过去 / 无日期（空组不显示，AppClock 计算）；匹配范围扩到文本记录、分组名；空结果“清除搜索”，筛选为空“查看全部 N 条”。
-- 空 query 给出 2–3 个来自真实数据的可点击示例；360dp/1.3x 不溢出；16 项测试。
+### 3. Drift 查询索引 + 分页查询基础
+- 索引（幂等 `CREATE INDEX IF NOT EXISTS`，schemaVersion 保持 6、表结构不变）：保留 repeat_occ，新增 task_records(status/start_time/planned_date/group_id/sort_order) 与 task_session_records(task_id)。onCreate + beforeOpen（既有 v6 库下次打开补齐）+ onUpgrade 调用。
+- 分页 API（未接 UI）：`TaskDao.getTasksPage({limit=50, offset=0, sort, status, plannedDateFrom, plannedDateTo})`（limit 上限 200、负值归零；多排序键 + id 稳定兜底）、`countTasks(...)`、`countTasksByStatus()`；`TaskPageSort` 四种。
+- 测试：新增 12 项（索引 4 + 分页 8），迁移测试扩展；`EXPLAIN QUERY PLAN` 验证 status/start_time/planned_date/group_id/sort_order/session.task_id/repeat 查询走索引；既有 v6 文件 DB 删除新索引后重开自动补齐。
+- 说明：当前首页仍全量取任务后内存排序；分页排序是稳定 sortOrder/id 等顺序，与 sortTasks 的 running/暂停/时间分组顺序不同，接 UI 前需扩展排序键。
 
-### 4. 文本记录自动保存与未保存保护
-- 输入 1.5s debounce 自动保存（不关闭）；状态条：未保存 → 保存中… → 已保存 HH:mm / 保存失败，点此重试；保存串行队列，不丢失连续输入。
-- 返回时若有未保存修改先 flush 保存；保存失败则留在页面并提示；无修改返回不触发保存；保存按钮仍保存并关闭；离开取消定时器。
-- 字数统计（忽略空白）、预览/编辑切换保留、Markdown 渲染保留；14 项测试。
+### 4. CI：格式检查 + Windows Golden Job
+- Linux `analyze-and-test` 增加 `dart format --output=none --set-exit-if-changed lib test`。
+- 新增 `golden-windows`（windows-latest）运行 `flutter test test/golden`：Linux 仍跳过 golden，由 Windows job 负责验证 11 张 golden（使用 Windows 微软雅黑）。
 
-### 5. 备份附件打包（本地备份含附件副本）
-- CLI 本地备份文件（auto/manual，`writeBackup`）新增可选 `attachments` 字段：`[{path,name,dataBase64,size}]`，按路径去重收集任务引用、位于 `filesDir/attachments` 内且存在的附件；缺失/越界/读取失败计为 skipped。
-- 恢复：DB 事务后把缺失附件写回原 path（仅允许当前 attachments 目录内；拒绝 `..`、路径穿越、符号链接逃逸、Windows 段尾规则/ADS；坏 base64/声明大小不符/写失败跳过并计数；已有且大小一致保留，大小不符覆盖修复）；旧 v1/v2 无附件备份兼容（`backupFormatVersion` 保持 2）。
-- `exportJson()` 默认不含附件（复制 JSON/剪贴板体积不变）；仅本地备份文件包含附件。
-- 备份页：概况新增附件数量；提示改为“本地备份已含附件副本 / 复制与粘贴 JSON 仍不含附件”；恢复确认/创建/恢复 Snackbar 显示附件数量与缺失跳过；详情附件提示同步更新。
-- 新增 9 项附件备份测试 + backup screen 2 项；emulator 实测：创建本地备份后 JSON 含 1 个附件（demo.txt 26 bytes base64），Snackbar“已包含 1 个附件”。
-
-### 6. 宽屏 / 平板布局
-- 新增 `AppLayout`：宽屏断点 720dp、内容最大宽度 840dp、NavigationRail 宽 80；`AppContentWidth` 窄屏原样返回（零布局变化）。
-- `>=720dp` 时 HomeShell 使用 NavigationRail（图标+标签+角标/更新红点，沿用 nav keys/labels/selected/语义，抑制默认 Tab 尾缀），窄屏保留原底部导航；PageView 在窄↔宽切换时保留状态。
-- 三个页面外层限宽 840 居中；FAB 位于内容列内、SnackBar 仍贴底；1024/1200、横屏 800x420、1.3x 均无溢出；10 项响应式测试。
-
-### 7. 验证摘要
-- `flutter analyze`：No issues found；`flutter test --timeout 60s`：**612 / 612 passed**（V3.3.0 551 + 新增 61；11 张 golden 中 3 张因筛选栏改版重生成）。
-- `emulator-5554`：V3.4.0 全新首装空数据、smoke PASS 16 / FAIL 0 / WARN 0 / SKIP 1；种子数据实测筛选更多面板、已超时选中、搜索页高亮/分组、备份含附件、深色/1.3x 回归；详见验证报告。
-- 真机：仍仅 `emulator-5554`，无物理真机；真机回归未完成（同前）。
+### 5. 验证摘要
+- `flutter analyze`：No issues found；`flutter test --timeout 60s`：**661 / 661 passed**（V3.4.0 612 + 新增 49；11 张 golden 全部原样通过，无重生成）。
+- `emulator-5554`：V3.5.0 最终落盘 7 个索引（user_version 6）；种子数据实测向下滚动→紧凑吸顶栏（日期/今日剩余/进行中标题+倒计时）、点按恢复完整头部；最终纯净首装空数据、smoke PASS 16 / FAIL 0 / WARN 0 / SKIP 1。
+- 真机：仍仅 `emulator-5554`，无物理真机；真机回归未完成。
 
 ## 产物与签名
 
-- `TimeTodo-v3.4.0-release.apk`：69,338,570 bytes（66.1 MB），SHA-256 `7875C23BA7AE14C4CA1079DAC0B71392FEB9A3EB54839D4EF42ADCF06C633B00`。
-- `TimeTodo-v3.4.0-release.aab`：65,000,019 bytes（62.0 MB），SHA-256 `7698DF25BAAB0ADFDCE4E6524EE6F0A1AFB19E538046A467C249CE3757A57903`。
+- `TimeTodo-v3.5.0-release.apk`：69,502,494 bytes（66.3 MB），SHA-256 `DC65912A142AFEBC8B5E90F0ABD78477C3C541A7B5334F9C874ADE40F77F6C5A`。
+- `TimeTodo-v3.5.0-release.aab`：65,050,528 bytes（62.0 MB），SHA-256 `E405DD2ED56F3047BC5B882D7FE88F6A0303338C550A374F28272D94EF60E72F`。
 - 正式 release 证书 SHA-256 `EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D`；APK v2 校验通过、AAB jarsigner 校验通过。
-- 纯净 release：未传 `SEED_DEMO`（release 默认关闭）；首装空数据；不含数据库、备份、shared_prefs、keystore 或用户信息。
-- 历史版本：V3.1.0 / V3.1.1 / V3.1.2 / V3.2.0 / V3.3.0 的源码 tag 与 release 资产均保留。
-- 备份兼容说明：`attachments` 为可选增量字段；旧版 app 会忽略新备份内的附件（DB 正常恢复、附件不还原），跨设备基础路径不同时附件跳过并计数。
+- 纯净 release：未传 `SEED_DEMO`（release 默认关闭）；首装空数据；历史 v3.1.0–v3.4.0 保留。
