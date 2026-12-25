@@ -1,35 +1,35 @@
 # TimeTodo Releases
 
-TimeTodo 是一款本地优先、时间感知型的待办清单（Flutter / Android）。本仓库是 **TimeTodo 的公共发布频道**：仅用于发布正式签名的 release 安装包、校验和、发布说明、验证材料与静态更新元数据；完整源码归档在私有仓库 [`Clown119/timetodo-code`](https://github.com/Clown119/timetodo-code)。
+TimeTodo 是一款本地优先、时间感知型的待办清单（Flutter / Android）。本仓库是 **TimeTodo 的公共发布频道**：仅用于发布正式签名的 release 安装包、校验和、发布说明、验证材料、截图与 golden 基线；完整源码归档在私有仓库 [`Clown119/timetodo-code`](https://github.com/Clown119/timetodo-code)。
 
-## 最新版本：V3.9.0
+## 最新版本：V3.10.0
 
-- 版本：`3.9.0+99`（versionName `3.9.0` / versionCode `99`）
-- 发布日期：2026-12-25
-- Release 页面：[v3.9.0](https://github.com/Clown119/timetodo-app/releases/tag/v3.9.0)
+- 版本：`3.10.0+100`（versionName `3.10.0` / versionCode `100`）
+- 发布日期：2026-12-26
+- Release 页面：[v3.10.0](https://github.com/Clown119/timetodo-app/releases/tag/v3.10.0)
 - 静态更新清单：[update.json](https://raw.githubusercontent.com/Clown119/timetodo-app/main/update.json)
 
 ### 下载
 
 | 文件 | 说明 |
 | --- | --- |
-| [TimeTodo-v3.9.0-release.apk](https://github.com/Clown119/timetodo-app/releases/download/v3.9.0/TimeTodo-v3.9.0-release.apk) | 通用 release APK（arm64-v8a / armeabi-v7a / x86_64），正式签名，可直接安装 |
-| [TimeTodo-v3.9.0-release.aab](https://github.com/Clown119/timetodo-app/releases/download/v3.9.0/TimeTodo-v3.9.0-release.aab) | release App Bundle，供应用商店上架 |
-| [SHA256SUMS.txt](https://github.com/Clown119/timetodo-app/releases/download/v3.9.0/SHA256SUMS.txt) | APK / AAB / 基线源码归档校验和 |
-| [RELEASE_NOTES.md](https://github.com/Clown119/timetodo-app/releases/download/v3.9.0/RELEASE_NOTES.md) | V3.9.0 发布说明 |
-| [V3.9.0-VERIFICATION.md](https://github.com/Clown119/timetodo-app/releases/download/v3.9.0/V3.9.0-VERIFICATION.md) | 自动化、模拟器与真机可用性说明 |
+| [TimeTodo-v3.10.0-release.apk](https://github.com/Clown119/timetodo-app/releases/download/v3.10.0/TimeTodo-v3.10.0-release.apk) | 通用 release APK（arm64-v8a / armeabi-v7a / x86_64），正式签名，可直接安装 |
+| [TimeTodo-v3.10.0-release.aab](https://github.com/Clown119/timetodo-app/releases/download/v3.10.0/TimeTodo-v3.10.0-release.aab) | release App Bundle，供应用商店上架 |
+| [SHA256SUMS.txt](https://github.com/Clown119/timetodo-app/releases/download/v3.10.0/SHA256SUMS.txt) | APK / AAB / 基线源码归档校验和 |
+| [RELEASE_NOTES.md](https://github.com/Clown119/timetodo-app/releases/download/v3.10.0/RELEASE_NOTES.md) | V3.10.0 发布说明 |
+| [V3.10.0-VERIFICATION.md](https://github.com/Clown119/timetodo-app/releases/download/v3.10.0/V3.10.0-VERIFICATION.md) | 自动化、模拟器、双平台 golden 与更新端到端说明 |
 
-### V3.9.0 优化重点
+### V3.10.0 优化重点
 
-- **更新失败态区分**：检查失败保持原样；下载失败显示“下载失败”+ 友好网络文案（原始错误折叠“查看错误详情”）；SHA-256 校验失败保留专门提示；安装失败独立“安装更新失败”+“重新安装”。
-- **重试下载**：直接复用当前 UpdateInfo 再次下载，不重新拉清单；保留版本卡/更新说明/上次检查时间；进度从 0 重新开始；重试中刷新禁用。
-- **复制更新说明**：更新说明标题行新增 `update-copy-notes` 按钮（显式 label/hint），复制到剪贴板并 SnackBar；空说明禁用；SelectionArea 长按复制保留。
+- **Design Token 最终收尾**：33 个内联设计常量逐值 token 化（间距/浮层/筛选与笔记时长/Hero 渐变/备份 alpha/年度热力图公式/阴影 blur-offset/TintedBadge lerp 等），覆盖 backup、task_card、task_list_builders、version_info、day_tasks、notes、stats、app_badge/app_bottom_sheet；视觉/时序零变化，golden 26/26 原样通过。
+- **无障碍语义最终收尾**：更新页检查/下载/安装错误卡唯一 liveRegion；折叠更新说明只读摘要、展开逐段可读；搜索输入/提示/空态/结果计数 live/筛选/结果行单节点；QuickAdd 已识别卡单 button 节点；新增 semantics_v310_test 10 项。
+- **双平台 Golden**：内置 Noto Sans SC 子集字体，Windows `goldens/` 与 Linux `goldens_linux/` 各 26 张；CI 的 Linux analyze-and-test 与 golden-windows 均执行并通过。
 
 ### 验证截图
 
-- [下载失败态（V3.9 新 UI）](screenshots/v390-01-download-failed-ui.png) · [SHA 通过/系统安装器](screenshots/v390-02-sha-passed-install.png) · [App installed](screenshots/v390-03-update-installed.png)
-- [最终纯净首装](screenshots/v390-00-final-clean.png) · [e2e 后最终干净首装](screenshots/v390-04-final-clean-after-e2e.png)
-- Golden：`goldens/`（26 张；V3.9 未重生成，全部原样通过）
+- [最终纯净首装](screenshots/v3100-00-final-clean.png)
+- V3.9 更新端到端证据：[下载失败新 UI](screenshots/v390-01-download-failed-ui.png) · [SHA 通过/系统安装器](screenshots/v390-02-sha-passed-install.png) · [App installed/3.9.0](screenshots/v390-03-update-installed.png)
+- Golden：`goldens/`（Windows 26 张；Linux 26 张在源码 `test/golden/goldens_linux/`）
 
 ### 纯净 release 与签名
 
@@ -40,7 +40,8 @@ TimeTodo 是一款本地优先、时间感知型的待办清单（Flutter / Andr
 
 ## 版本历史
 
-- **V3.9.0（2026-12-25）**：更新失败态/重试下载、复制更新说明无障碍入口；见 `V3.9.0-VERIFICATION.md`。
+- **V3.10.0（2026-12-26）**：Design Token 与无障碍最终收尾；见 `V3.10.0-VERIFICATION.md`。
+- **V3.9.0（2026-12-25）**：更新失败态/重试下载/复制说明、SHA 校验→安装器→升级 3.9.0 端到端、Linux golden 基线；见 `V3.9.0-VERIFICATION.md`。
 - **V3.8.0（2026-12-25）**：顶部栏一致、TalkBack 收尾、15 张新 golden、CI 修复；见 `V3.8.0-VERIFICATION.md`。
 - **V3.7.0（2026-12-25）**：分页 UI、时间冲突提示、Token/无障碍收尾；见 `V3.7.0-VERIFICATION.md`。
 - **V3.6.0（2026-12-25）**：Token 收尾、启动编排、本地诊断页；见 `V3.6.0-VERIFICATION.md`。
@@ -54,7 +55,7 @@ TimeTodo 是一款本地优先、时间感知型的待办清单（Flutter / Andr
 
 ## 验证环境
 
-- 自动化：`flutter analyze` 无问题；`flutter test --timeout 60s` 845 / 845 通过；golden 双平台：内置 Noto Sans SC 字体，Windows `goldens/` 与 Linux `goldens_linux/` 各 26 张；CI run `51808909728` 的 analyze-and-test（含 26 golden）与 golden-windows 均 success。
+- 自动化：`flutter analyze` 无问题；`flutter test --timeout 60s` 861 / 861 通过；golden 26 / 26（Windows 基线 + Linux 基线，CI 双 job 通过）。
 - 设备：`emulator-5554`，Android 13（API 33），sdk_gphone64_x86_64；当前环境无物理真机。
-- 最终 3.9.0 APK 冒烟：PASS 16 / FAIL 0 / WARN 0 / SKIP 1；首装数据库全 0、7 索引；Startup 阶段日志完整。
-- 更新端到端：最终以公网清单 + 本机反向隧道本地镜像同一发布 APK 字节（验证构建已还原）完成 SHA-256 校验通过 → 系统安装器 → 实际升级 3.9.0；纯公网直连下载仍受 GitHub asset 带宽/重置影响。详见 `V3.9.0-VERIFICATION.md` 4.2。
+- 最终 3.10.0 APK 冒烟：PASS 16 / FAIL 0 / WARN 0 / SKIP 1；首装数据库全 0、7 索引。
+- 更新端到端：V3.9.0 轮已实测 SHA-256 校验通过 → 系统安装器 → 实际升级 3.9.0（公网清单 + 本地镜像同一发布 APK 字节；验证构建已还原）；纯公网直连下载仍受模拟器带宽/连接重置影响。详见 `V3.9.0-VERIFICATION.md` 4.2。
