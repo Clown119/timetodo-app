@@ -1,21 +1,21 @@
-TimeTodo V3.3.0 release build info
+TimeTodo V3.4.0 release build info
 ==================================
 Date: 2026-12-25 (Asia/Shanghai)
-Version: 3.3.0+93 (versionName 3.3.0 / versionCode 93)
+Version: 3.4.0+94 (versionName 3.4.0 / versionCode 94)
 Package: io.github.clown119.timetodo
 
 Update manifest: https://raw.githubusercontent.com/Clown119/timetodo-app/main/update.json
 Fallback: https://api.github.com/repos/Clown119/timetodo-app/releases?per_page=100
 
 Outputs:
-  TimeTodo-v3.3.0-release.apk   69075666 bytes   SHA-256 C07C7D09346AE26DE7450708F39961520D2AEC82D1647E1B78DD2600CF2E763F
-  TimeTodo-v3.3.0-release.aab   64651733 bytes   SHA-256 5BE8CAE99B657479E9B8E578AF6DE1794547545A4BC7029C833BAFFB30825B18
-  timetodo-v3.3.0-baseline.zip   1557994 bytes   SHA-256 2E97782A0D423E100A933B4244ADEA586713DC7BFEFEBBE5C432DF41802D09AB
+  TimeTodo-v3.4.0-release.apk   69338570 bytes   SHA-256 7875C23BA7AE14C4CA1079DAC0B71392FEB9A3EB54839D4EF42ADCF06C633B00
+  TimeTodo-v3.4.0-release.aab   65000019 bytes   SHA-256 7698DF25BAAB0ADFDCE4E6524EE6F0A1AFB19E538046A467C249CE3757A57903
+  timetodo-v3.4.0-baseline.zip   1615425 bytes   SHA-256 7C2CC3AF2C21E9C66C27928B7D96A41ADF68FAE17194644652C82A2A3736DC24
 
 Signer cert SHA-256: EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D
 APK Signature Scheme v2 verified; AAB jarsigner -verify exit 0.
 
 Build: flutter build apk --release; flutter build appbundle --release (no SEED_DEMO define; release default off)
-Verification: flutter analyze clean; flutter test 551/551; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; clean install 0 rows.
-Git: source (private) https://github.com/Clown119/timetodo-code tag v3.3.0; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.3.0
+Verification: flutter analyze clean; flutter test 612/612; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; clean install 0 rows.
+Git: source (private) https://github.com/Clown119/timetodo-code tag v3.4.0; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.4.0
 
