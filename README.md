@@ -54,5 +54,6 @@ TimeTodo 是一款本地优先、时间感知型的待办清单（Flutter / Andr
 
 - 自动化：`flutter analyze` 无问题；`flutter test --timeout 60s` 821 / 821 通过；goldens 26 / 26 通过（Windows golden job）。
 - 设备：`emulator-5554`，Android 13（API 33），sdk_gphone64_x86_64；当前环境无物理真机。
+- CI：GitHub Actions `analyze-and-test` 与 `golden-windows` 均 success（run `51798736040`，commit `4d09b30`）；修复自 V3.5.0 起仅 2 张诊断页 golden 的 runner 字体栅格差异（诊断页 golden ≤0.2% 容差 comparator，测试专用、APK 不变）。
 - 最终 3.8.0 APK 冒烟：PASS 16 / FAIL 0 / WARN 0 / SKIP 1；首装数据库全 0、7 索引；今日/回顾顶部栏实测一致。
 - 公网 APK：host 下载 V3.8.0 与 SHA256SUMS 一致（host 实测 SHA-256 一致）。模拟器内公网下载过慢且 raw 清单 CDN 返回旧清单，SHA 端到端仍未完成（由 checksum 测试覆盖）。详见 `V3.8.0-VERIFICATION.md`。
