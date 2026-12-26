@@ -1,21 +1,21 @@
-TimeTodo V3.10.4 release build info
+TimeTodo V3.10.5 release build info
 ==================================
 Date: 2026-12-26 (Asia/Shanghai)
-Version: 3.10.4+104 (versionName 3.10.4 / versionCode 104)
+Version: 3.10.5+105 (versionName 3.10.5 / versionCode 105)
 Package: io.github.clown119.timetodo
 
 Update manifest: https://raw.githubusercontent.com/Clown119/timetodo-app/main/update.json
 Fallback: https://api.github.com/repos/Clown119/timetodo-app/releases?per_page=100
 
 Outputs:
-  TimeTodo-v3.10.4-release.apk   70535138 bytes   SHA-256 0C7F7E1139A408946E6CF3BF8BFD615CBFDDA50EC8EDA956C1F9190E3D0E578C
-  TimeTodo-v3.10.4-release.aab   65974097 bytes   SHA-256 12D8D964F1181095E5556F17021E3A569F0791BA449AC8E84054FF081842DEEE
-  timetodo-v3.10.4-baseline.zip   4535889 bytes   SHA-256 5B40C14C43F89F3BCF87E6638A031AB7D4DE87E0EF68ACDB710827EFAD5F76AD
+  TimeTodo-v3.10.5-release.apk   70535138 bytes   SHA-256 D19FA5D00601685BCD8A7C41A80F0EE37CCDA7D4FB4C32A2D185CFEBA2BC3DEA
+  TimeTodo-v3.10.5-release.aab   66013270 bytes   SHA-256 1B65EBD2AF6D8BABFDEAC3106A1C922A78E66A92251D836766BB9E187A52DD61
+  timetodo-v3.10.5-baseline.zip   4543460 bytes   SHA-256 129B7B468237A179E29CFD27B07C09F417230F1FAF141BB44BCFF0AA4CDD3B22
 
 Signer cert SHA-256: EB:1F:D5:B7:C6:6C:2F:BF:F8:B9:CC:2C:2C:3E:68:53:60:6E:43:88:B3:92:40:63:87:25:9A:00:8B:00:68:0D
 APK Signature Scheme v2 verified; AAB jarsigner -verify exit 0.
 
 Build: flutter build apk --release; flutter build appbundle --release (no SEED_DEMO define; release default off)
-Verification: flutter analyze clean; flutter test 1013/1013; goldens 26/26; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; ColorOS badge permission/retry logs verified on emulator.
-Git: source (private) https://github.com/Clown119/timetodo-code tag v3.10.4; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.10.4
+Verification: flutter analyze clean; flutter test 1013/1013; goldens 26/26; emulator-5554 smoke 16 PASS / 0 FAIL / 1 SKIP; badge diagnostics text verified on emulator.
+Git: source (private) https://github.com/Clown119/timetodo-code tag v3.10.5; release (public) https://github.com/Clown119/timetodo-app/releases/tag/v3.10.5
 
